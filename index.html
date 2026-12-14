@@ -289,9 +289,14 @@ try{const savedTheme=localStorage.getItem(themeKey);if(savedTheme)document.docum
 function syncThemeButton(){$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Giao diện sáng':'Giao diện tối'}
 syncThemeButton();
 $('theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem(themeKey,next)}catch(e){}syncThemeButton()};
+let dlNs=null;
+try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dlNs=d}).catch(()=>{})}catch(e){}
+async function saveFile(name,blob,okMsg){
+  if(dlNs){try{await dlNs.save({filename:name,data:blob});setStatus(okMsg);return}catch(e){const code=e&&e.code;if(code==='declined')return;if(code==='rate_limited'){setStatus('Đang có một hộp thoại tải xuống, thử lại sau giây lát.');return}if(code==='host_unavailable'){setStatus('Ứng dụng này chưa lưu được file. Hãy mở trang trên trình duyệt hoặc máy tính.');return}}}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(okMsg)}
 function setStatus(text){$('status').textContent=text;clearTimeout(setStatus.timer);setStatus.timer=setTimeout(()=>$('status').textContent='',3500)}
 function validClimbs(list){return Array.isArray(list)&&list.every(x=>x&&typeof x.n==='string'&&x.n.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(+x.h)&&+x.h>0&&+x.h<=9000)}
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,climbs:st.c},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='hiking-wrapped-'+$('year').value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Đã tải bản sao lưu nhật ký.')};
+$('export').onclick=()=>saveFile('hiking-wrapped-'+$('year').value+'.json',new Blob([JSON.stringify({version:1,climbs:st.c},null,2)],{type:'application/json'}),'Đã tải bản sao lưu nhật ký.');
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text()),entries=parsed.climbs??parsed.c;if(!validClimbs(entries))throw new Error('invalid');st={c:entries.map(x=>({...x,ko:x.ko||'',r:x.r||'Khác'})),sample:false};lastDel=null;save();render();setStatus('Đã khôi phục '+entries.length+' chuyến leo.')}catch(err){setStatus('Tệp không hợp lệ. Hãy chọn bản sao lưu JSON của Hiking Wrapped.')}e.target.value=''};
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function fitText(x,text,weight,size,maxW,min=26){
@@ -324,8 +329,8 @@ async function downloadWrapped(){
   x.fillStyle='#f4fbf6';txt('Mỗi đỉnh núi là một câu chuyện.',700,42,76,1350,930);x.font="600 30px 'Be Vietnam Pro',sans-serif";x.fillText('Hiking Wrapped · '+year,76,1410);
   const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob){setStatus('Trình duyệt chưa tạo được ảnh. Hãy thử lại.');return}
   const file=new File([blob],'hiking-wrapped-'+year+'.png',{type:'image/png'});
-  if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Hiking Wrapped '+year});return}catch(err){if(err.name==='AbortError')return}}
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Đã tải thẻ Wrapped dạng ảnh PNG.')}
+  if(!dlNs&&navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Hiking Wrapped '+year});return}catch(err){if(err.name==='AbortError')return}}
+  saveFile(file.name,blob,'Đã tải thẻ Wrapped dạng ảnh PNG.')}
 $('share').onclick=downloadWrapped;
 
 $("form").onsubmit=e=>{
