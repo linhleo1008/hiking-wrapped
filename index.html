@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ghi lại hành trình leo núi ở Hàn Quốc và xem Hiking Wrapped của bạn.">
 <meta name="theme-color" content="#173d2f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hiking Wrapped">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Hiking Wrapped 2026">
 <meta property="og:description" content="Một năm của bạn trên những ngọn núi Hàn Quốc.">
 <title>Hiking Wrapped 2026</title>
@@ -346,6 +352,7 @@ $("form").onsubmit=e=>{
   render();
 };
 render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
