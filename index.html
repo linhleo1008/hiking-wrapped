@@ -10,7 +10,7 @@
 <title>Hiking Wrapped 2026</title>
 <meta name="claude:search" content="Hiking Wrapped is a year-in-review story for mountain hiking in Korea, in the style of an annual music recap. You log the mountains you climbed with dates, then tap through animated story slides showing how many peaks, total summit height, your highest peak, busiest month and regions. Bold colour cards with layered ridge illustrations end in a shareable summary card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f7f4,#0c1f17);--ink:light-dark(#10241b,#e9f3ed);--pine:#173d2f;--moss:#2f6b4f;--coral:#ff6a3d;--card:light-dark(#ffffff,#132c21);--line:light-dark(#d5e3da,#24463a);--soft:light-dark(#5a7366,#9fbcae)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -20,7 +20,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",syste
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.bars b),*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -43,7 +43,7 @@ main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
 .player{position:sticky;top:16px}
 @media(max-width:820px){.player{position:static;max-width:400px;width:100%;margin:0 auto}}
-.story{position:relative;aspect-ratio:9/16;max-height:78vh;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(10,30,20,.28);user-select:none;touch-action:manipulation}
+.story{position:relative;aspect-ratio:9/16;width:min(100%,calc(78vh*9/16));margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(10,30,20,.28);user-select:none;touch-action:manipulation;container-type:inline-size}
 .bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
 .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
 .bars b{display:block;height:100%;width:0;background:#fff}
@@ -54,10 +54,12 @@ main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:44px 24px 24px;animation:rise .5s ease}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .slide svg.bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;z-index:0}
+.slide.dense svg.bg{height:34%}
 .slide>*:not(svg){position:relative;z-index:1}
 .k{font-size:15px;font-weight:600;opacity:.85;margin:0}
-.big{font-size:clamp(64px,22vw,104px);font-weight:900;line-height:.95;margin:6px 0 4px;letter-spacing:-.02em}
-.mid{font-size:clamp(28px,8vw,38px);font-weight:800;line-height:1.08;margin:8px 0}
+.big{font-size:min(104px,27cqi);font-weight:900;line-height:.95;margin:6px 0 4px;letter-spacing:-.02em}
+.big.long{font-size:min(88px,20cqi)}
+.mid{font-size:min(38px,10.5cqi);font-weight:800;line-height:1.08;margin:8px 0}
 .sub{font-size:16px;margin:6px 0 0;max-width:28ch}
 .ko{font-weight:600;opacity:.8}
 .tap{position:absolute;top:0;bottom:0;width:35%;z-index:2;background:none;border:0}
@@ -70,8 +72,17 @@ main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(
 .chips span{background:rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}
 .sum p{margin:0;font-size:13px;font-weight:600;opacity:.8}
-.sum strong{display:block;font-size:26px;font-weight:900;line-height:1.1;opacity:1}
+.sum strong{display:block;font-size:min(26px,7.5cqi);overflow-wrap:anywhere;font-weight:900;line-height:1.1;opacity:1}
 .list{font-size:14px;margin-top:14px;line-height:1.45}
+.top5{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.top5 li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:10px;font-size:18px;font-weight:700;line-height:1.2;animation:rise .5s ease both}
+.top5 li:first-child{font-size:24px;font-weight:900}
+.top5 b{font-size:26px;font-weight:900}
+.top5 small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.top5 span{overflow-wrap:anywhere}
+.pill{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.24);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin-top:10px}
+.sumtop{list-style:none;margin:12px 0 0;padding:0;font-size:14px;font-weight:700;line-height:1.5}
+.sumtop b{display:inline-block;width:1.4em;opacity:.7}
 .ctl{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .ctl{flex-wrap:wrap}.ctl button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.ctl #share{background:var(--pine);color:#fff;border-color:var(--pine)}
 .hint{font-size:13px;color:var(--soft);text-align:center;margin:8px 0 0}
@@ -127,9 +138,9 @@ ul.climbs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
     <div><label for="dt">Ngày leo</label><input id="dt" type="date"></div>
     <button class="add" type="submit">Thêm</button>
     <div class="custom" id="custom">
-      <div><label for="cn">Tên núi</label><input id="cn" placeholder="Ví dụ: Yongmasan 용마산"></div>
-      <div><label for="ch">Độ cao (m)</label><input id="ch" type="number" min="1" max="9000" inputmode="numeric"></div>
-      <div><label for="cr">Khu vực</label><input id="cr" placeholder="Seoul"></div>
+      <div><label for="cn">Tên núi</label><input id="cn" maxlength="40" placeholder="Ví dụ: Yongmasan 용마산"></div>
+      <div><label for="ch">Độ cao (m)</label><input id="ch" type="number" min="1" max="9000" step="1" inputmode="numeric"></div>
+      <div><label for="cr">Khu vực</label><input id="cr" maxlength="24" placeholder="Seoul"></div>
     </div>
   </form>
   <div class="yr"><h3 id="cnt"></h3><label for="year" style="margin:0">Năm</label><select id="year"></select></div>
@@ -177,33 +188,61 @@ const TH=[
 {bg:["#e6f1ea","#c6dfd0"],sun:"#ff6a3d",l:["#9fc4ae","#5f927a","#2c5644"],ink:"#10281e"}
 ];
 function ridge(y,a,s){let d=`M0 300L0 ${y}`;for(let x=0;x<=360;x+=15){const v=y-Math.abs(Math.sin(x*.011*s+s))*a-Math.sin(x*.047+s*2)*a*.3;d+=`L${x} ${v.toFixed(1)}`}return d+"L360 300Z"}
-function scene(t,i){const g="g"+i;return`<svg class="bg" viewBox="0 0 360 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="${250-i*25}" cy="${110+i*6}" r="34" fill="${t.sun}" opacity=".9"/><path d="${ridge(170,60,1.3+i*.4)}" fill="${t.l[0]}"/><path d="${ridge(215,55,2.1+i*.3)}" fill="${t.l[1]}"/><path d="${ridge(262,40,3.2+i*.2)}" fill="${t.l[2]}"/></svg>`}
+function scene(t,i){const g="g"+i;return`<svg class="bg" viewBox="0 0 360 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="${290-i*14}" cy="${150+i*4}" r="30" fill="${t.sun}" opacity=".85"/><path d="${ridge(170,60,1.3+i*.4)}" fill="${t.l[0]}"/><path d="${ridge(215,55,2.1+i*.3)}" fill="${t.l[1]}"/><path d="${ridge(262,40,3.2+i*.2)}" fill="${t.l[2]}"/></svg>`}
 
-function slides(y){
+const SEASONS=[["mùa đông",[11,0,1]],["mùa xuân",[2,3,4]],["mùa hè",[5,6,7]],["mùa thu",[8,9,10]]];
+function stats(y){
   const c=st.c.filter(x=>x.d.slice(0,4)===String(y)).sort((a,b)=>a.d<b.d?-1:1);
-  if(!c.length)return[{t:5,h:`<p class="k">Hiking Wrapped ${y}</p><p class="mid">Chưa có chuyến leo nào trong năm ${y}.</p><p class="sub">Thêm ngọn núi đầu tiên ở phần nhật ký nhé.</p>`}];
+  if(!c.length)return null;
   const uniq={};c.forEach(x=>{(uniq[x.n]=uniq[x.n]||{...x,k:0}).k++});
   const peaks=Object.values(uniq);
+  const top=[...peaks].sort((a,b)=>b.k-a.k||+b.h-+a.h).slice(0,5);
   const total=c.reduce((s,x)=>s+(+x.h||0),0);
   const hi=peaks.reduce((a,b)=>(+b.h>+a.h?b:a));
-  const fav=peaks.reduce((a,b)=>(b.k>a.k?b:a));
+  const fav=top[0];
   const mon=Array(12).fill(0);c.forEach(x=>mon[+x.d.slice(5,7)-1]++);
   const mx=Math.max(...mon),bm=mon.indexOf(mx);
   const regs=[...new Set(c.map(x=>x.r||"Khác"))];
-  const ev=(total/8849);
-  const d0=c[0];
+  const sea=SEASONS.map(([n,ms])=>({n,v:ms.reduce((s,m)=>s+mon[m],0)})).sort((a,b)=>b.v-a.v)[0];
+  const avg=total/c.length;
+  let p;
+  if(c.length<3)p={n:"Người mới lên núi",d:"Mới vài bước đầu thôi, nhưng ngọn núi nào cũng bắt đầu từ đó."};
+  else if(avg>=1200)p={n:"Thợ săn đỉnh cao",d:`Độ cao trung bình mỗi chuyến của bạn là ${fmt(Math.round(avg))} m. Núi thấp không làm bạn thỏa mãn.`};
+  else if(fav.k>=3&&peaks.length/c.length<=.75)p={n:"Người bạn trung thành",d:`Bạn quay lại ${fav.n} ${fav.k} lần. Có những ngọn núi leo mãi không chán.`};
+  else if(regs.length>=4)p={n:"Lữ khách xuyên vùng",d:`${regs.length} khu vực trong một năm. Bản đồ Hàn Quốc của bạn kín dần lên.`};
+  else if(sea.v/c.length>=.5)p={n:`Người leo ${sea.n}`,d:`Hơn một nửa số chuyến của bạn rơi vào ${sea.n}. Bạn biết lúc nào núi đẹp nhất.`};
+  else p={n:"Nhà thám hiểm",d:"Đều đặn, đa dạng và luôn tò mò về đỉnh tiếp theo."};
+  p.tags=[`TB ${fmt(Math.round(avg))} m/chuyến`,`Mê ${sea.n}`,`${regs.length} khu vực`];
+  return{c,peaks,top,total,hi,fav,mon,mx,bm,regs,sea,p};
+}
+function slides(y){
+  const S0=stats(y);
+  if(!S0)return[{t:5,h:`<p class="k">Hiking Wrapped ${y}</p><p class="mid">Chưa có chuyến leo nào trong năm ${y}.</p><p class="sub">Thêm ngọn núi đầu tiên ở phần nhật ký nhé.</p>`}];
+  const{c,peaks,top,total,hi,fav,mon,mx,bm,regs,sea,p}=S0;
+  const ev=total/8849,d0=c[0];
   const dm=d=>`${+d.slice(8,10)}/${+d.slice(5,7)}`;
-  const s=[
-   {t:0,h:`<p class="k">Hiking Wrapped ${y}</p><p class="mid">Một năm của bạn trên những ngọn núi Hàn Quốc</p><p class="sub">Bắt đầu từ ${esc(d0.n)} <span class="ko">${esc(d0.ko||"")}</span> ngày ${dm(d0.d)}.</p>`},
-   {t:1,h:`<p class="k">Năm nay bạn đã chinh phục</p><p class="big">${peaks.length}</p><p class="mid">ngọn núi</p><p class="sub">qua ${c.length} chuyến leo.</p>`},
-   {t:2,h:`<p class="k">Cộng độ cao các đỉnh đã lên</p><p class="big">${fmt(total)}</p><p class="mid">mét</p><p class="sub">${ev>=1?`Bằng ${ev.toFixed(1).replace(".",",")} lần đỉnh Everest (8.849 m).`:`Đã được ${Math.round(ev*100)}% chiều cao Everest (8.849 m).`}</p>`},
-   {t:3,h:`<p class="k">Đỉnh cao nhất của năm</p><p class="mid">${esc(hi.n)} <span class="ko">${esc(hi.ko||"")}</span></p><p class="big">${fmt(+hi.h)}<span style="font-size:.35em"> m</span></p><p class="sub">${esc(hi.r||"")}</p>`},
-   fav.k>1?{t:4,h:`<p class="k">Ngọn núi bạn quay lại nhiều nhất</p><p class="mid">${esc(fav.n)} <span class="ko">${esc(fav.ko||"")}</span></p><p class="big">${fav.k}</p><p class="sub">lần trong năm. Đây là ngọn núi "ruột" của bạn.</p>`}:{t:4,h:`<p class="k">Không ngọn núi nào lặp lại</p><p class="mid">Mỗi chuyến là một đỉnh mới</p><p class="sub">Bạn đúng là người thích khám phá.</p>`},
-   {t:5,h:`<p class="k">Tháng leo nhiều nhất</p><p class="mid">Tháng ${bm+1} · ${mx} chuyến</p><div class="months">${mon.map((v,i)=>`<div class="${i===bm?"top":""}"><span style="height:${mx?v/mx*100:0}%"></span>${i+1}</div>`).join("")}</div>`},
-   {t:2,h:`<p class="k">Dấu chân bạn đã đi qua</p><p class="big">${regs.length}</p><p class="mid">khu vực</p><div class="chips">${regs.map(r=>`<span>${esc(r)}</span>`).join("")}</div>`},
-   {t:1,h:`<p class="k">Hiking Wrapped ${y}</p><div class="sum"><p>Ngọn núi<strong>${peaks.length}</strong></p><p>Chuyến leo<strong>${c.length}</strong></p><p>Tổng độ cao đỉnh<strong>${fmt(total)} m</strong></p><p>Cao nhất<strong>${esc(hi.n)}</strong></p></div><div class="list">${peaks.map(p=>esc(p.n)+(p.k>1?` ×${p.k}`:"")).join(" · ")}</div>`}
+  const big=n=>`<p class="big${fmt(n).length>4?" long":""}" data-n="${n}">${fmt(n)}</p>`;
+  return[
+   {t:0,h:`<p class="k">Hiking Wrapped ${y}</p><p class="mid">Một năm của bạn trên những ngọn núi Hàn Quốc</p><p class="sub">Bắt đầu từ ${esc(d0.n)} <span class="ko">${esc(d0.ko||"")}</span> ngày ${dm(d0.d)}. Sẵn sàng xem lại chưa?</p>`},
+   {t:1,h:`<p class="k">Năm nay bạn đã chinh phục</p>${big(peaks.length)}<p class="mid">ngọn núi</p><p class="sub">qua ${c.length} chuyến leo.</p>`},
+   {t:2,h:`<p class="k">Cộng độ cao các đỉnh đã lên</p>${big(total)}<p class="mid">mét</p><p class="sub">${ev>=1?`Bằng ${ev.toFixed(1).replace(".",",")} lần đỉnh Everest (8.849 m).`:`Đã được ${Math.round(ev*100)}% chiều cao Everest (8.849 m).`}</p>`},
+   {t:3,h:`<p class="k">Đỉnh cao nhất của năm</p><p class="mid">${esc(hi.n)} <span class="ko">${esc(hi.ko||"")}</span></p><p class="big${fmt(+hi.h).length>4?" long":""}" data-n="${+hi.h}">${fmt(+hi.h)}<span style="font-size:.35em"> m</span></p><p class="sub">${esc(hi.r||"")}</p>`},
+   {t:4,dense:1,h:`<p class="k">Top ngọn núi của bạn</p><ol class="top5">${top.map((m,i)=>`<li style="animation-delay:${.15+i*.18}s"><b>${i+1}</b><span>${esc(m.n)} <span class="ko">${esc(m.ko||"")}</span><small>${m.k} lần · ${fmt(+m.h)} m</small></span></li>`).join("")}</ol><p class="sub">${fav.k>1?`${esc(fav.n)} là ngọn núi “ruột” của bạn.`:"Không đỉnh nào lặp lại. Mỗi chuyến là một đỉnh mới."}</p>`},
+   {t:5,h:`<p class="k">Tháng leo nhiều nhất</p><p class="mid">Tháng ${bm+1} · ${mx} chuyến</p><p class="sub">Mùa của bạn: ${sea.n}.</p><div class="months">${mon.map((v,i)=>`<div class="${i===bm?"top":""}"><span style="height:${mx?v/mx*100:0}%"></span>${i+1}</div>`).join("")}</div>`},
+   {t:2,h:`<p class="k">Dấu chân bạn đã đi qua</p>${big(regs.length)}<p class="mid">khu vực</p><div class="chips">${regs.map(r=>`<span>${esc(r)}</span>`).join("")}</div>`},
+   {t:3,dense:1,h:`<p class="k">Kiểu người leo núi của bạn là</p><p class="mid">${esc(p.n)}</p><p class="sub">${esc(p.d)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`},
+   {t:1,dense:1,h:`<p class="k">Hiking Wrapped ${y}</p><span class="pill">${esc(p.n)}</span><div class="sum"><p>Ngọn núi<strong>${peaks.length}</strong></p><p>Chuyến leo<strong>${c.length}</strong></p><p>Tổng độ cao đỉnh<strong>${fmt(total)} m</strong></p><p>Cao nhất<strong>${esc(hi.n)}</strong></p></div><ol class="sumtop">${top.map((m,i)=>`<li><b>${i+1}</b>${esc(m.n)}${m.k>1?` ×${m.k}`:""}</li>`).join("")}</ol>`}
   ];
-  return s;
+}
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+function countUp(root){
+  if(RM.matches)return;
+  root.querySelectorAll(".big[data-n]").forEach(el=>{
+    const n=+el.dataset.n,node=el.firstChild,t0=performance.now();
+    if(!node||node.nodeType!==3||n<2)return;
+    const step=t=>{if(!el.isConnected)return;const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);node.nodeValue=fmt(Math.round(n*e));if(k<1)requestAnimationFrame(step)};
+    node.nodeValue="0";requestAnimationFrame(step);
+  });
 }
 
 let cur=0,S=[],paused=false;
@@ -212,11 +251,12 @@ function show(i){
   cur=Math.max(0,Math.min(S.length-1,i));
   const sl=S[cur],t=TH[sl.t];
   story.style.color=t.ink;
-  story.innerHTML=`<div class="bars">${S.map((_,j)=>`<i class="${j<cur?"done":j===cur?"on":""}"><b></b></i>`).join("")}</div><div class="slide" style="background:linear-gradient(170deg,${t.bg[0]},${t.bg[1]})">${scene(t,cur%6)}${sl.h}</div><button class="tap l" type="button" aria-label="Slide trước"></button><button class="tap r" type="button" aria-label="Slide tiếp"></button>`;
+  story.innerHTML=`<div class="bars">${S.map((_,j)=>`<i class="${j<cur?"done":j===cur?"on":""}"><b></b></i>`).join("")}</div><div class="slide${sl.dense?" dense":""}" style="background:linear-gradient(170deg,${t.bg[0]},${t.bg[1]})">${scene(t,cur%6)}${sl.h}</div><button class="tap l" type="button" aria-label="Slide trước"></button><button class="tap r" type="button" aria-label="Slide tiếp"></button>`;
   const on=story.querySelector(".bars i.on b");
   if(on)on.addEventListener("animationend",()=>{if(cur<S.length-1)show(cur+1);else{paused=true;sync()}});
   story.querySelector(".tap.l").onclick=()=>show(cur-1);
   story.querySelector(".tap.r").onclick=()=>show(cur+1);
+  countUp(story);
 }
 function sync(){story.classList.toggle("paused",paused);$("play").textContent=paused?"Phát":"Tạm dừng"}
 $("prev").onclick=()=>show(cur-1);
@@ -250,23 +290,49 @@ function syncThemeButton(){$('theme').textContent=document.documentElement.datas
 syncThemeButton();
 $('theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem(themeKey,next)}catch(e){}syncThemeButton()};
 function setStatus(text){$('status').textContent=text;clearTimeout(setStatus.timer);setStatus.timer=setTimeout(()=>$('status').textContent='',3500)}
-function validClimbs(list){return Array.isArray(list)&&list.every(x=>x&&typeof x.n==='string'&&x.n.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(+x.h)&&+x.h>0)}
+function validClimbs(list){return Array.isArray(list)&&list.every(x=>x&&typeof x.n==='string'&&x.n.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(+x.h)&&+x.h>0&&+x.h<=9000)}
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,climbs:st.c},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='hiking-wrapped-'+$('year').value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Đã tải bản sao lưu nhật ký.')};
 $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text()),entries=parsed.climbs??parsed.c;if(!validClimbs(entries))throw new Error('invalid');st={c:entries.map(x=>({...x,ko:x.ko||'',r:x.r||'Khác'})),sample:false};lastDel=null;save();render();setStatus('Đã khôi phục '+entries.length+' chuyến leo.')}catch(err){setStatus('Tệp không hợp lệ. Hãy chọn bản sao lưu JSON của Hiking Wrapped.')}e.target.value=''};
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-async function downloadWrapped(){const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),year=$('year').value,items=st.c.filter(q=>q.d.slice(0,4)===year),peaks=new Set(items.map(q=>q.n)),total=items.reduce((a,q)=>a+(+q.h||0),0),top=items.reduce((a,q)=>!a||+q.h>+a.h?q:a,null);const bg=x.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#173d2f');bg.addColorStop(1,'#2f6b4f');x.fillStyle=bg;x.fillRect(0,0,1080,1920);x.fillStyle='#ffd27a';x.beginPath();x.arc(860,270,110,0,Math.PI*2);x.fill();
-function hill(base,amp,step,color,phase){x.beginPath();x.moveTo(0,1920);x.lineTo(0,base);for(let xx=0;xx<=1080;xx+=step)x.lineTo(xx,base-Math.abs(Math.sin(xx*.006+phase))*amp-Math.sin(xx*.025+phase*2)*amp*.25);x.lineTo(1080,1920);x.closePath();x.fillStyle=color;x.fill()}
-hill(1510,190,30,'#3f7d5f',1.3);hill(1670,170,30,'#285a43',2.1);hill(1830,130,30,'#0e271d',3.2);
-x.fillStyle='#f4fbf6';x.textAlign='left';x.font="800 48px 'Be Vietnam Pro',sans-serif";x.fillText('HIKING WRAPPED '+year,76,130);x.font="800 100px 'Be Vietnam Pro',sans-serif";x.fillText('Một năm trên núi',76,280);x.font="600 44px 'Be Vietnam Pro',sans-serif";x.fillText('Hàn Quốc · hành trình của bạn',76,350);
-roundRect(x,68,480,944,710,38);x.fillStyle='rgba(255,255,255,.13)';x.fill();x.fillStyle='#f4fbf6';x.font="600 38px 'Be Vietnam Pro',sans-serif";x.fillText('NHỮNG CON SỐ CỦA NĂM',112,560);x.font="900 160px 'Be Vietnam Pro',sans-serif";x.fillText(String(peaks.size),112,750);x.font="700 50px 'Be Vietnam Pro',sans-serif";x.fillText('ngọn núi',112,820);x.font="700 54px 'Be Vietnam Pro',sans-serif";x.fillText(items.length+' chuyến leo',112,950);x.font="600 42px 'Be Vietnam Pro',sans-serif";x.fillText('Tổng độ cao đỉnh: '+total.toLocaleString('vi-VN')+' m',112,1035);x.font="600 38px 'Be Vietnam Pro',sans-serif";x.fillText('Đỉnh cao nhất',112,1110);x.font="800 50px 'Be Vietnam Pro',sans-serif";x.fillText(top?top.n+' · '+(+top.h).toLocaleString('vi-VN')+' m':'Chờ chuyến leo đầu tiên',112,1170);
-x.fillStyle='#f4fbf6';x.font="700 42px 'Be Vietnam Pro',sans-serif";x.fillText('Mỗi đỉnh núi là một câu chuyện.',76,1370);x.font="600 30px 'Be Vietnam Pro',sans-serif";x.fillText('Hiking Wrapped · '+year,76,1450);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob){setStatus('Trình duyệt chưa tạo được ảnh. Hãy thử lại.');return}const file=new File([blob],'hiking-wrapped-'+year+'.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Hiking Wrapped '+year});return}catch(err){if(err.name==='AbortError')return}}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Đã tải thẻ Wrapped dạng ảnh PNG.')}
+function fitText(x,text,weight,size,maxW,min=26){
+  text=String(text);let s=size;const f=n=>`${weight} ${n}px 'Be Vietnam Pro',sans-serif`;
+  x.font=f(s);while(x.measureText(text).width>maxW&&s>min){s-=2;x.font=f(s)}
+  if(x.measureText(text).width>maxW){while(text.length>1&&x.measureText(text+'…').width>maxW)text=text.slice(0,-1);text=text.trimEnd()+'…'}
+  return text;
+}
+async function downloadWrapped(){
+  try{await Promise.all([400,600,700,800,900].map(w=>document.fonts.load(`${w} 40px 'Be Vietnam Pro'`)))}catch(e){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),year=$('year').value,S0=stats(year);
+  const txt=(t,w,size,px,py,maxW,min)=>x.fillText(fitText(x,t,w,size,maxW,min),px,py);
+  const bg=x.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#173d2f');bg.addColorStop(1,'#2f6b4f');x.fillStyle=bg;x.fillRect(0,0,1080,1920);
+  x.fillStyle='#ffd27a';x.beginPath();x.arc(900,1420,100,0,Math.PI*2);x.fill();
+  function hill(base,amp,step,color,phase){x.beginPath();x.moveTo(0,1920);x.lineTo(0,base);for(let xx=0;xx<=1080;xx+=step)x.lineTo(xx,base-Math.abs(Math.sin(xx*.006+phase))*amp-Math.sin(xx*.025+phase*2)*amp*.25);x.lineTo(1080,1920);x.closePath();x.fillStyle=color;x.fill()}
+  hill(1560,170,30,'#3f7d5f',1.3);hill(1700,160,30,'#285a43',2.1);hill(1840,120,30,'#0e271d',3.2);
+  x.textAlign='left';x.fillStyle='#f4fbf6';
+  txt('HIKING WRAPPED '+year,800,48,76,130,700);
+  txt('Một năm trên núi',900,100,76,260,930);
+  txt('Hàn Quốc · hành trình của bạn',600,44,76,330,930);
+  if(S0){const label=fitText(x,'Kiểu leo núi: '+S0.p.n,800,40,860,28),w=x.measureText(label).width;roundRect(x,76,368,w+56,72,36);x.fillStyle='#ffd27a';x.fill();x.fillStyle='#173d2f';x.fillText(label,104,418)}
+  roundRect(x,68,480,944,760,38);x.fillStyle='rgba(255,255,255,.13)';x.fill();
+  x.fillStyle='#cfe5d8';txt('TOP NGỌN NÚI',700,34,112,560,400);txt('NHỮNG CON SỐ',700,34,592,560,380);
+  x.fillStyle='#f4fbf6';
+  if(!S0){txt('Chờ chuyến leo đầu tiên',800,50,112,700,860)}
+  else{
+    S0.top.forEach((m,i)=>{const y=660+i*118;x.fillStyle='#ffd27a';txt(String(i+1),900,56,112,y,60);x.fillStyle='#f4fbf6';txt(m.n,i?700:800,i?46:54,180,y,380,34);x.fillStyle='#cfe5d8';txt(m.k+' lần · '+(+m.h).toLocaleString('vi-VN')+' m',600,28,180,y+40,380)});
+    [['Ngọn núi',String(S0.peaks.length)],['Chuyến leo',String(S0.c.length)],['Tổng độ cao đỉnh',S0.total.toLocaleString('vi-VN')+' m'],['Đỉnh cao nhất',S0.hi.n]].forEach(([k,v],i)=>{const y=630+i*150;x.fillStyle='#cfe5d8';txt(k,600,32,592,y,380);x.fillStyle='#f4fbf6';txt(v,900,i<2?76:56,592,y+72,380,30)});
+  }
+  x.fillStyle='#f4fbf6';txt('Mỗi đỉnh núi là một câu chuyện.',700,42,76,1350,930);x.font="600 30px 'Be Vietnam Pro',sans-serif";x.fillText('Hiking Wrapped · '+year,76,1410);
+  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob){setStatus('Trình duyệt chưa tạo được ảnh. Hãy thử lại.');return}
+  const file=new File([blob],'hiking-wrapped-'+year+'.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Hiking Wrapped '+year});return}catch(err){if(err.name==='AbortError')return}}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Đã tải thẻ Wrapped dạng ảnh PNG.')}
 $('share').onclick=downloadWrapped;
 
 $("form").onsubmit=e=>{
   e.preventDefault();
   const d=$("dt").value;if(!d)return;
   let m;
-  if($("mt").value==="_"){const n=$("cn").value.trim(),h=+$("ch").value;if(!n||!h){$("cn").focus();return}m={id:null,n,ko:"",h,r:$("cr").value.trim()||"Khác"}}
+  if($("mt").value==="_"){const n=$("cn").value.trim(),h=+$("ch").value;if(!n){setStatus("Hãy nhập tên núi.");$("cn").focus();return}if(!Number.isInteger(h)||h<1||h>9000){setStatus("Độ cao phải là số nguyên từ 1 đến 9.000 m.");$("ch").focus();return}m={id:null,n,ko:"",h,r:$("cr").value.trim()||"Khác"}}
   else m=byId[$("mt").value];
   if(st.sample){st={c:[],sample:false}}
   st.c.push({...m,d});lastDel=null;save();
